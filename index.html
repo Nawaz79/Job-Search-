@@ -40,35 +40,36 @@
   <div class="grid" id="companies-grid"></div>
 
   <script>
-    const roleQuery = '(%22DevOps%20Engineer%22%20OR%20%22Systems%20Integration%22%20OR%20%22Build%20and%20Release%22%20OR%20%22Release%20Engineer%22%20OR%20%22Cloud%20Operations%22%20OR%20%22DevOps%20Support%22)%20NOT%20(%22Architect%22%20OR%20%22Principal%22%20OR%20%22Lead%22)';
+    const roleQuery = encodeURIComponent('("DevOps Engineer" OR "Systems Integration" OR "Build and Release" OR "Release Engineer" OR "Cloud Operations" OR "DevOps Support") NOT ("Architect" OR "Principal" OR "Lead")');
+    const indeedQuery = encodeURIComponent('("DevOps" OR "Build and Release" OR "Cloud Operations" OR "DevOps Support")');
 
     const cityConfigs = {
       all: {
         label: "Chennai, Bengaluru & Hyderabad",
         linkedinLoc: "India",
-        linkedinExtra: "%20AND%20(%22Chennai%22%20OR%20%22Bengaluru%22%20OR%20%22Bangalore%22%20OR%20%22Hyderabad%22)",
-        naukriUrl: "https://naukri.com",
+        linkedinExtra: encodeURIComponent(' AND ("Chennai" OR "Bengaluru" OR "Bangalore" OR "Hyderabad")'),
+        naukriUrl: "https://www.naukri.com/devops-jobs-in-chennai-bengaluru-hyderabad?experience=3&sort=date",
         indeedLoc: "India"
       },
       Chennai: {
         label: "Chennai",
         linkedinLoc: "Chennai%2C%20Tamil%20Nadu%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "https://naukri.com",
+        naukriUrl: "https://www.naukri.com/devops-jobs-in-chennai?experience=3&sort=date",
         indeedLoc: "Chennai%2C+Tamil+Nadu"
       },
       Bengaluru: {
         label: "Bengaluru",
         linkedinLoc: "Bengaluru%2C%20Karnataka%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "https://naukri.com",
+        naukriUrl: "https://www.naukri.com/devops-jobs-in-bengaluru?experience=3&sort=date",
         indeedLoc: "Bengaluru%2C+Karnataka"
       },
       Hyderabad: {
         label: "Hyderabad",
         linkedinLoc: "Hyderabad%2C%20Telangana%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "https://naukri.com",
+        naukriUrl: "https://www.naukri.com/devops-jobs-in-hyderabad-secunderabad?experience=3&sort=date",
         indeedLoc: "Hyderabad%2C+Telangana"
       }
     };
@@ -78,62 +79,5 @@
       if (btnEl) btnEl.classList.add('active');
       const cfg = cityConfigs[cityKey];
 
-      document.getElementById('boards-grid').innerHTML = `
-        <div class="card">
-          <div>
-            <span class="badge">LinkedIn • Past 24 Hours</span>
-            <h3>DevOps / Build & Release / Cloud Ops</h3>
-            <p>Excludes Architect/Lead roles; filtered to ${cfg.label} in the last 24 hours.</p>
-          </div>
-          <a class="btn" target="_blank" href="https://linkedin.com{roleQuery}${cfg.linkedinExtra}&location=${cfg.linkedinLoc}&f_TPR=r86400&f_E=3%2C4&sortBy=DD">Open Live Feed →</a>
-        </div>
-        <div class="card">
-          <div>
-            <span class="badge">Naukri • 3 Yrs Exp</span>
-            <h3>DevOps & Release Roles (${cfg.label})</h3>
-            <p>Locked to 3 years experience and sorted by newest date posted.</p>
-          </div>
-          <a class="btn" target="_blank" href="${cfg.naukriUrl}">Open Live Feed →</a>
-        </div>
-        <div class="card">
-          <div>
-            <span class="badge">Indeed • Sorted by Date</span>
-            <h3>DevOps Support / Environment Mgmt</h3>
-            <p>Operational & deployment-focused listings in ${cfg.label}.</p>
-          </div>
-          <a class="btn" target="_blank" href="https://indeed.com{cfg.indeedLoc}&sort=date">Open Live Feed →</a>
-        </div>
-      `;
-
-      document.getElementById('companies-grid').innerHTML = `
-        <div class="card">
-          <div>
-            <span class="badge">NTT DATA • Direct Portal</span>
-            <h3>Systems Integration & DevOps</h3>
-            <p>Direct search on NTT DATA Global Careers for Specialist & DevOps openings.</p>
-          </div>
-          <a class="btn" target="_blank" href="https://nttdata.com">Search NTT DATA →</a>
-        </div>
-        <div class="card">
-          <div>
-            <span class="badge">Tier-1 IT Services</span>
-            <h3>TCS, Cognizant, Infosys, Wipro & Accenture</h3>
-            <p>Client-delivery DevOps & Release openings in ${cfg.label} (typically 1–2 tool-based rounds).</p>
-          </div>
-          <a class="btn" target="_blank" href="https://linkedin.com{roleQuery}%20AND%20(%22TCS%22%20OR%20%22Cognizant%22%20OR%20%22Infosys%22%20OR%20%22Wipro%22%20OR%20%22Accenture%22)&location=${cfg.linkedinLoc}&sortBy=DD">Search Tier-1 Firms →</a>
-        </div>
-        <div class="card">
-          <div>
-            <span class="badge">Mid-Tier & Managed Services</span>
-            <h3>UST, Capgemini, LTIMindtree, Kyndryl & DXC</h3>
-            <p>Operations, migration, and CI/CD support roles in ${cfg.label} with practical interviews.</p>
-          </div>
-          <a class="btn" target="_blank" href="https://linkedin.com{roleQuery}%20AND%20(%22UST%22%20OR%20%22Capgemini%22%20OR%20%22LTIMindtree%22%20OR%20%22Kyndryl%22%20OR%20%22DXC%22%20OR%20%22Mphasis%22%20OR%20%22Hexaware%22)&location=${cfg.linkedinLoc}&sortBy=DD">Search Mid-Tier Firms →</a>
-        </div>
-      `;
-    }
-
-    setCity('all');
-  </script>
-</body>
-</html>
+      const tier1Filter = encodeURIComponent(' AND ("TCS" OR "Cognizant" OR "Infosys" OR "Wipro" OR "Accenture")');
+      const midTierFilter = encodeURIComponent(' AND ("UST" OR "Capgemini" OR "LTIMindtree"
