@@ -6,39 +6,48 @@ SEEN_FILE = "seen_jobs.json"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DevOpsJobRadar/1.0)"}
 
+# Tailored to your resume: CI/CD, AWS, Azure, K8s, Terraform, Ansible, DevSecOps, MLOps
 INCLUDE_KEYWORDS = [
     "devops", "systems integration", "build and release", "release engineer",
-    "cloud operations", "cloud ops", "devops support", "environment management",
-    "ci/cd", "deployment engineer", "cloud engineer", "aws", "azure",
-    "site reliability", "sre", "platform engineer", "kubernetes"
+    "cloud operations", "cloud ops", "cloud engineer", "devops support",
+    "environment management", "ci/cd", "deployment engineer", "devsecops",
+    "site reliability", "sre", "platform engineer", "kubernetes", "aws",
+    "azure", "mlops", "infrastructure engineer", "terraform", "jenkins"
 ]
+
+# Excludes senior/5+ yr titles & intern/fresher roles so results stay around 2-4 YOE
 EXCLUDE_KEYWORDS = [
     "senior", "sr.", "sr ", "lead", "staff", "principal", "architect",
     "manager", "director", "head of", "distinguished", "vp ", "intern",
-    "iii", "iv", "fresher", "trainee"
+    "iii", "iv", "fresher", "trainee", "graduate"
 ]
+
 CITIES = ["chennai", "bengaluru", "bangalore", "hyderabad"]
 
+# Working SmartRecruiters companies (searched with targeted terms below)
 SMARTRECRUITERS_SLUGS = [
-    "NielsenIQ",
     "BoschGroup",
+    "NielsenIQ",
     "Visa",
     "Eurofins",
     "PublicisSapient",
     "Experian",
 ]
+SMARTRECRUITERS_TERMS = ["DevOps", "Cloud", "Release", "Kubernetes", "MLOps"]
+
+# Verified working Greenhouse boards (404 slugs removed)
 GREENHOUSE_SLUGS = [
-    "thoughtworks",
-    "epamsystems",
     "gitlab",
     "datadog",
     "cloudflare",
-    "postman",
-    "razorpay",
-    "freshworks",
 ]
+
+# Lever slug 'xebia' removed (404); add verified Lever slugs here if found later
 LEVER_SLUGS = []
 
+# Workday targets often return HTTP 429 on GitHub Actions shared IPs;
+# set ENABLE_WORKDAY = False to keep logs clean without 429 skips.
+ENABLE_WORKDAY = False
 WORKDAY_TARGETS = [
     ("Trimble", "trimble.wd1.myworkdayjobs.com", "trimble", "TrimbleCareers"),
     ("Kyndryl", "kyndryl.wd5.myworkdayjobs.com", "kyndryl", "KyndrylProfessionalCareers"),
@@ -90,7 +99,6 @@ def is_match(title, location, text=""):
         return False
     if not (any(k in t for k in INCLUDE_KEYWORDS) and any(c in l for c in CITIES)):
         return False
-    # Filter out obvious 5+ yr descriptions if text is available
     desc = (text or "").lower()
     if desc and re.search(r"\b(5|6|7|8|9|10)\+?\s*(to|-|–)?\s*\d*\s*years?\b", desc):
         return False
@@ -108,20 +116,17 @@ def fetch_all():
 
     for slug in SMARTRECRUITERS_SLUGS:
         try:
-            offset = 0
-            max_pages = 3  # up to 300 postings per company to stay fast
-            for _ in range(max_pages):
+            for term in SMARTRECRUITERS_TERMS:
                 r = requests.get(
                     f"https://api.smartrecruiters.com/v1/companies/{slug}/postings",
-                    params={"limit": 100, "offset": offset},
+                    params={"q": term, "limit": 100},
                     headers=HEADERS,
                     timeout=15,
                 )
                 if not r.ok:
                     print(f"SKIP SmartRecruiters {slug}: HTTP {r.status_code}")
                     break
-                content = r.json().get("content", [])
-                for j in content:
+                for j in r.json().get("content", []):
                     loc_obj = j.get("location", {}) or {}
                     city = loc_obj.get("city", "") or ""
                     full_loc = loc_obj.get("fullLocation", "") or city
@@ -131,9 +136,6 @@ def fetch_all():
                             f"{slug}: {j['name']} ({city or full_loc})",
                             f"https://jobs.smartrecruiters.com/{slug}/{j['id']}",
                         )
-                if len(content) < 100:
-                    break
-                offset += 100
         except Exception as e:
             print(f"ERROR SmartRecruiters {slug}: {e}")
 
@@ -166,7 +168,7 @@ def fetch_all():
                 timeout=15,
             ).json()
             if not isinstance(data, list):
-                print(f"SKIP Lever {slug}: not found on Lever ({data})")
+                print(f"SKIP Lever {slug}: not found on Lever")
                 continue
             for j in data:
                 loc = (j.get("categories") or {}).get("location", "") or ""
@@ -179,30 +181,31 @@ def fetch_all():
         except Exception as e:
             print(f"ERROR Lever {slug}: {e}")
 
-    for name, host, tenant, site_id in WORKDAY_TARGETS:
-        try:
-            for term in ["DevOps", "Release", "Cloud Operations"]:
-                time.sleep(2)
-                r = requests.post(
-                    f"https://{host}/wday/cxs/{tenant}/{site_id}/jobs",
-                    json={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": term},
-                    headers=HEADERS,
-                    timeout=15,
-                )
-                if not r.ok or "json" not in r.headers.get("content-type", ""):
-                    print(f"SKIP Workday {name}: HTTP {r.status_code}, check host/site id")
-                    break
-                for j in r.json().get("jobPostings", []):
-                    loc = j.get("locationsText", "")
-                    if is_match(j.get("title", ""), loc):
-                        path = j.get("externalPath", "")
-                        add_job(
-                            f"WD-{name}-{path}",
-                            f"{name}: {j['title']} ({loc})",
-                            f"https://{host}/en-US/{site_id}{path}",
-                        )
-        except Exception as e:
-            print(f"ERROR Workday {name}: {e}")
+    if ENABLE_WORKDAY:
+        for name, host, tenant, site_id in WORKDAY_TARGETS:
+            try:
+                for term in ["DevOps", "Release", "Cloud Operations"]:
+                    time.sleep(2)
+                    r = requests.post(
+                        f"https://{host}/wday/cxs/{tenant}/{site_id}/jobs",
+                        json={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": term},
+                        headers=HEADERS,
+                        timeout=15,
+                    )
+                    if not r.ok or "json" not in r.headers.get("content-type", ""):
+                        print(f"SKIP Workday {name}: HTTP {r.status_code}, check host/site id")
+                        break
+                    for j in r.json().get("jobPostings", []):
+                        loc = j.get("locationsText", "")
+                        if is_match(j.get("title", ""), loc):
+                            path = j.get("externalPath", "")
+                            add_job(
+                                f"WD-{name}-{path}",
+                                f"{name}: {j['title']} ({loc})",
+                                f"https://{host}/en-US/{site_id}{path}",
+                            )
+            except Exception as e:
+                print(f"ERROR Workday {name}: {e}")
 
     return results
 
@@ -218,8 +221,8 @@ def main():
     new_jobs = [j for j in jobs if j[0] not in seen]
     print(f"Matched {len(jobs)} jobs; {len(new_jobs)} new.")
     for job_id, label, link in new_jobs:
-        if send_telegram(f"🚨 NEW 2-4 YOE DEVOPS ROLE:\n{label}\nApply: {link}"):
-            seen.add(job_id)  # only mark seen if the alert actually went out
+        if send_telegram(f"🚨 NEW 2-4 YOE ROLE:\n{label}\nApply: {link}"):
+            seen.add(job_id)
     save_seen(seen)
 
 
