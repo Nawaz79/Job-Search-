@@ -3,91 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Practical DevOps & Release Job Radar (Chennai • Bengaluru • Hyderabad)</title>
+  <title>DevOps Job Radar (2–4 YOE • Chennai • Bengaluru • Hyderabad)</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --accent: #0284c7; --accent-hover: #0369a1; --text: #f8fafc; --muted: #94a3b8; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 960px; margin: 0 auto; padding: 24px 16px; }
-    h1 { font-size: 1.5rem; margin: 0 0 6px 0; }
-    p.sub { color: var(--muted); margin: 0 0 20px 0; font-size: 0.92rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .tab { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 99px; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #059669;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    h1 { font-size: 1.45rem; margin: 0 0 6px 0; }
+    p.sub { color: var(--muted); margin: 0 0 20px 0; font-size: 0.9rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
     .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    h2 { font-size: 1.05rem; color: #38bdf8; border-bottom: 1px solid var(--card); padding-bottom: 8px; margin-top: 26px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 14px; margin-top: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    h2 {
+      font-size: 1.05rem;
+      color: #38bdf8;
+      border-bottom: 1px solid var(--card);
+      padding-bottom: 8px;
+      margin-top: 26px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
     .card h3 { margin: 0 0 6px 0; font-size: 1rem; }
     .card p { margin: 0 0 14px 0; font-size: 0.84rem; color: #cbd5e1; line-height: 1.45; }
-    a.btn { display: inline-block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
-    a.btn:hover { background: var(--accent-hover); }
-    .badge { display: inline-block; background: var(--bg); color: #38bdf8; font-size: 0.72rem; padding: 3px 8px; border-radius: 99px; margin-bottom: 8px; font-weight: 600; }
+    a.btn, button.btn {
+      display: inline-block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    a.btn:hover, button.btn:hover { background: var(--accent-hover); }
+    a.btn-green { background: var(--green); }
+    .badge {
+      display: inline-block;
+      background: var(--bg);
+      color: #38bdf8;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .finder-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .finder-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .finder-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .finder-results { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .quick-tag {
+      background: var(--bg);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .quick-tag:hover { border-color: #38bdf8; color: #fff; }
   </style>
 </head>
 <body>
-  <h1>🎯 Practical DevOps & Release Job Radar (3 Yrs Exp)</h1>
-  <p class="sub">Focused on Systems Integration, Build & Release, Cloud Ops, and IT Services roles with standard tool-based interviews.</p>
+  <h1>🎯 DevOps, Cloud & Release Job Radar (2–4 YOE)</h1>
+  <p class="sub">Fresh 24-hour feeds + instant direct career portal finder for Dell, ServiceNow, Comcast, GCCs & IT services.</p>
 
-  <div class="tabs">
+  <div class="finder-box">
+    <h3 style="margin:0 0 8px 0; font-size:0.98rem;">⚡ Direct Company Apply Link Finder</h3>
+    <p style="margin:0 0 10px 0; font-size:0.83rem; color:#cbd5e1;">Type any company name (or tap a quick button) to jump straight to its official careers portal or ATS board.</p>
+    <div class="finder-row">
+      <input type="text" id="companyInput" placeholder="e.g. Dell, ServiceNow, JPMorgan, Accenture..." />
+      <button type="button" class="btn" onclick="findCompanyLinks()">Generate Apply Links</button>
+    </div>
+    <div class="quick-tags">
+      <button type="button" class="quick-tag" onclick="quickPick('Dell')">Dell</button>
+      <button type="button" class="quick-tag" onclick="quickPick('ServiceNow')">ServiceNow</button>
+      <button type="button" class="quick-tag" onclick="quickPick('Comcast')">Comcast</button>
+      <button type="button" class="quick-tag" onclick="quickPick('HPE')">HPE</button>
+      <button type="button" class="quick-tag" onclick="quickPick('Cisco')">Cisco</button>
+      <button type="button" class="quick-tag" onclick="quickPick('Oracle')">Oracle</button>
+      <button type="button" class="quick-tag" onclick="quickPick('Walmart')">Walmart</button>
+      <button type="button" class="quick-tag" onclick="quickPick('JPMorgan')">JPMorgan</button>
+      <button type="button" class="quick-tag" onclick="quickPick('Barclays')">Barclays</button>
+      <button type="button" class="quick-tag" onclick="quickPick('Accenture')">Accenture</button>
+    </div>
+    <div class="finder-results" id="finderResults"></div>
+  </div>
+
+  <div class="tabs" style="margin-top:22px;">
     <button type="button" class="tab active" onclick="setCity('all', this)">All 3 Cities</button>
     <button type="button" class="tab" onclick="setCity('Chennai', this)">Chennai</button>
     <button type="button" class="tab" onclick="setCity('Bengaluru', this)">Bengaluru</button>
     <button type="button" class="tab" onclick="setCity('Hyderabad', this)">Hyderabad</button>
   </div>
 
-  <h2>1. Lighter-Interview Role Feeds (Last 24 Hours / Fresh)</h2>
+  <h2>1. Live Job Feeds (Last 24 Hours / Newest)</h2>
   <div class="grid" id="boards-grid"></div>
 
-  <h2>2. IT Services & Managed-Services Portals (1–2 Round Loops)</h2>
+  <h2>2. Enterprise Tech, Product & GCC Portals</h2>
+  <div class="grid" id="enterprise-grid"></div>
+
+  <h2>3. IT Services Portals</h2>
   <div class="grid" id="companies-grid"></div>
 
   <script>
-    const roleQuery = encodeURIComponent('("DevOps Engineer" OR "Systems Integration" OR "Build and Release" OR "Release Engineer" OR "Cloud Operations" OR "DevOps Support") NOT ("Architect" OR "Principal" OR "Lead")');
-    const indeedQuery = encodeURIComponent('("DevOps" OR "Build and Release" OR "Cloud Operations" OR "DevOps Support")');
+    var knownPortals = {
+      dell: "https://jobs.dell.com/en/search-jobs/DevOps/India/",
+      hpe: "https://careers.hpe.com/us/en/search-results?keywords=DevOps",
+      cisco: "https://jobs.cisco.com/jobs/SearchJobs/DevOps",
+      oracle: "https://careers.oracle.com/jobs/#en/sites/jobsearch/requisitions?keyword=DevOps",
+      walmart: "https://careers.walmart.com/results?q=DevOps",
+      paypal: "https://careers.pypl.com/home/",
+      jpmorgan: "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/requisitions?keyword=DevOps",
+      barclays: "https://search.jobs.barclays/search-jobs/DevOps/India/",
+      accenture: "https://www.accenture.com/in-en/careers/jobsearch?jk=DevOps",
+      servicenow: "https://careers.servicenow.com/jobs?keywords=DevOps&location=India",
+      comcast: "https://jobs.comcast.com/search-jobs/DevOps/India/",
+      tcs: "https://ibegin.tcs.com/iBegin/",
+      infosys: "https://career.infosys.com/joblist?countrycode=IN&keyword=DevOps",
+      cognizant: "https://careers.cognizant.com/india-en/jobs/?keyword=DevOps",
+      wipro: "https://careers.wipro.com/careers-home/jobs?keywords=DevOps",
+      capgemini: "https://www.capgemini.com/in-en/careers/job-search/?search_term=DevOps",
+      ltimindtree: "https://www.ltimindtree.com/careers/",
+      nttdata: "https://careers.services.global.ntt/global/en/search-results?keywords=DevOps",
+      ibm: "https://www.ibm.com/in-en/employment/search/?keywords=DevOps",
+      kyndryl: "https://careers.kyndryl.com/jobs?keywords=DevOps"
+    };
 
-    const cityConfigs = {
+    function quickPick(name) {
+      document.getElementById('companyInput').value = name;
+      findCompanyLinks();
+    }
+
+    function findCompanyLinks() {
+      var raw = document.getElementById('companyInput').value.trim();
+      var box = document.getElementById('finderResults');
+      if (!raw) { box.innerHTML = ''; return; }
+
+      var key = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+      var html = '';
+
+      if (knownPortals[key]) {
+        html += '<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="' + knownPortals[key] + '">Official ' + raw + ' Portal →</a>';
+      }
+
+      var atsQuery = encodeURIComponent('(site:myworkdayjobs.com OR site:greenhouse.io OR site:lever.co OR site:smartrecruiters.com) "' + raw + '" "DevOps" ("Chennai" OR "Bengaluru" OR "Hyderabad")');
+      var webQuery = encodeURIComponent('"' + raw + '" careers "DevOps" India');
+
+      html += '<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + atsQuery + '">Search ATS Boards (' + raw + ') →</a>';
+      html += '<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=' + webQuery + '">Google Careers Page (' + raw + ') →</a>';
+      box.innerHTML = html;
+    }
+
+    var roleQuery = encodeURIComponent('("DevOps Engineer" OR "Cloud Engineer" OR "Build and Release" OR "Release Engineer" OR "Cloud Operations" OR "DevSecOps" OR "MLOps") NOT ("Architect" OR "Principal" OR "Lead" OR "Senior")');
+    var indeedQuery = encodeURIComponent('("DevOps" OR "Build and Release" OR "Cloud Engineer" OR "Cloud Operations")');
+
+    var cityConfigs = {
       all: {
         label: "Chennai, Bengaluru & Hyderabad",
         linkedinLoc: "India",
         linkedinExtra: encodeURIComponent(' AND ("Chennai" OR "Bengaluru" OR "Bangalore" OR "Hyderabad")'),
-        naukriUrl: "[https://www.naukri.com/devops-jobs-in-chennai-bengaluru-hyderabad?experience=3&sort=date](https://www.naukri.com/devops-jobs-in-chennai-bengaluru-hyderabad?experience=3&sort=date)",
+        naukriUrl: "https://www.naukri.com/devops-jobs-in-chennai-bengaluru-hyderabad?experience=3&sort=date",
         indeedLoc: "India"
       },
       Chennai: {
         label: "Chennai",
         linkedinLoc: "Chennai%2C%20Tamil%20Nadu%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "[https://www.naukri.com/devops-jobs-in-chennai?experience=3&sort=date](https://www.naukri.com/devops-jobs-in-chennai?experience=3&sort=date)",
+        naukriUrl: "https://www.naukri.com/devops-jobs-in-chennai?experience=3&sort=date",
         indeedLoc: "Chennai%2C+Tamil+Nadu"
       },
       Bengaluru: {
         label: "Bengaluru",
         linkedinLoc: "Bengaluru%2C%20Karnataka%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "[https://www.naukri.com/devops-jobs-in-bengaluru?experience=3&sort=date](https://www.naukri.com/devops-jobs-in-bengaluru?experience=3&sort=date)",
+        naukriUrl: "https://www.naukri.com/devops-jobs-in-bengaluru?experience=3&sort=date",
         indeedLoc: "Bengaluru%2C+Karnataka"
       },
       Hyderabad: {
         label: "Hyderabad",
         linkedinLoc: "Hyderabad%2C%20Telangana%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "[https://www.naukri.com/devops-jobs-in-hyderabad-secunderabad?experience=3&sort=date](https://www.naukri.com/devops-jobs-in-hyderabad-secunderabad?experience=3&sort=date)",
+        naukriUrl: "https://www.naukri.com/devops-jobs-in-hyderabad-secunderabad?experience=3&sort=date",
         indeedLoc: "Hyderabad%2C+Telangana"
       }
     };
 
-    function createCard(badge, title, desc, url, btnText) {
-      return '<div class="card">' +
-        '<div><span class="badge">' + badge + '</span>' +
-        '<h3>' + title + '</h3>' +
-        '<p>' + desc + '</p></div>' +
-        '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + url + '">' + btnText + '</a>' +
-        '</div>';
+    function card(badge, title, desc, url, btnText) {
+      return '<div class="card"><div><span class="badge">' + badge + '</span><h3>' + title + '</h3><p>' + desc + '</p></div>' +
+             '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + url + '">' + btnText + '</a></div>';
     }
 
     function setCity(cityKey, btnEl) {
       var tabs = document.querySelectorAll('.tab');
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].classList.remove('active');
-      }
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       if (btnEl) btnEl.classList.add('active');
 
       var cfg = cityConfigs[cityKey];
@@ -95,50 +258,27 @@
       var midTier = encodeURIComponent(' AND ("UST" OR "Capgemini" OR "LTIMindtree" OR "Kyndryl" OR "DXC" OR "Mphasis" OR "Hexaware")');
 
       document.getElementById('boards-grid').innerHTML =
-        createCard(
-          'LinkedIn • Past 24 Hours',
-          'DevOps / Build & Release / Cloud Ops',
-          'Excludes Architect/Lead roles; filtered to ' + cfg.label + ' in the last 24 hours.',
-          '[https://www.linkedin.com/jobs/search/?keywords=](https://www.linkedin.com/jobs/search/?keywords=)' + roleQuery + cfg.linkedinExtra + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400&f_E=3%2C4&sortBy=DD',
-          'Open Live Feed →'
-        ) +
-        createCard(
-          'Naukri • 3 Yrs Exp',
-          'DevOps & Release Roles (' + cfg.label + ')',
-          'Locked to 3 years experience and sorted by newest date posted.',
-          cfg.naukriUrl,
-          'Open Live Feed →'
-        ) +
-        createCard(
-          'Indeed • Sorted by Date',
-          'DevOps Support / Environment Mgmt',
-          'Operational & deployment-focused listings in ' + cfg.label + '.',
-          '[https://in.indeed.com/jobs?q=](https://in.indeed.com/jobs?q=)' + indeedQuery + '&l=' + cfg.indeedLoc + '&sort=date',
-          'Open Live Feed →'
-        );
+        card('LinkedIn • Past 24 Hours', 'DevOps / Cloud / Release / MLOps', 'Filtered to ' + cfg.label + ' (excludes Senior/Lead/Architect).',
+             'https://www.linkedin.com/jobs/search/?keywords=' + roleQuery + cfg.linkedinExtra + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400', 'Open Live Feed →') +
+        card('Naukri • 3 Yrs Exp', 'DevOps & Release (' + cfg.label + ')', '3 years experience filter sorted by newest.', cfg.naukriUrl, 'Open Live Feed →') +
+        card('Indeed • Sorted by Date', 'DevOps / Release / Cloud Ops', 'Fresh operational roles in ' + cfg.label + '.',
+             'https://in.indeed.com/jobs?q=' + indeedQuery + '&l=' + cfg.indeedLoc + '&sort=date', 'Open Live Feed →');
+
+      document.getElementById('enterprise-grid').innerHTML =
+        card('Dell Technologies', 'Cloud / DevOps / SRE', 'Direct search on Dell India careers portal.',
+             'https://jobs.dell.com/en/search-jobs/DevOps/India/', 'Search Dell →') +
+        card('ServiceNow', 'DevOps & Platform Engineering', 'Direct search on ServiceNow India careers.',
+             'https://careers.servicenow.com/jobs?keywords=DevOps&location=India', 'Search ServiceNow →') +
+        card('Comcast', 'DevOps / Cloud / Infrastructure', 'Direct search on Comcast India careers.',
+             'https://jobs.comcast.com/search-jobs/DevOps/India/', 'Search Comcast →');
 
       document.getElementById('companies-grid').innerHTML =
-        createCard(
-          'NTT DATA • Direct Portal',
-          'Systems Integration & DevOps',
-          'Direct search on NTT DATA Global Careers for Specialist & DevOps openings.',
-          '[https://careers.services.global.ntt/global/en/search-results?keywords=DevOps](https://careers.services.global.ntt/global/en/search-results?keywords=DevOps)',
-          'Search NTT DATA →'
-        ) +
-        createCard(
-          'Tier-1 IT Services',
-          'TCS, Cognizant, Infosys, Wipro & Accenture',
-          'Client-delivery DevOps & Release openings in ' + cfg.label + ' (typically 1–2 tool-based rounds).',
-          '[https://www.linkedin.com/jobs/search/?keywords=](https://www.linkedin.com/jobs/search/?keywords=)' + roleQuery + tier1 + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400&sortBy=DD',
-          'Search Tier-1 Firms →'
-        ) +
-        createCard(
-          'Mid-Tier & Managed Services',
-          'UST, Capgemini, LTIMindtree, Kyndryl & DXC',
-          'Operations, migration, and CI/CD support roles in ' + cfg.label + ' with practical interviews.',
-          '[https://www.linkedin.com/jobs/search/?keywords=](https://www.linkedin.com/jobs/search/?keywords=)' + roleQuery + midTier + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400&sortBy=DD',
-          'Search Mid-Tier Firms →'
-        );
+        card('NTT DATA • Direct', 'Systems Integration & DevOps', 'Direct search on NTT DATA careers.',
+             'https://careers.services.global.ntt/global/en/search-results?keywords=DevOps', 'Search NTT DATA →') +
+        card('Tier-1 IT Services', 'TCS, Cognizant, Infosys, Wipro & Accenture', 'Practical tool-based DevOps roles in ' + cfg.label + '.',
+             'https://www.linkedin.com/jobs/search/?keywords=' + roleQuery + tier1 + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400', 'Search Tier-1 →') +
+        card('Mid-Tier Services', 'UST, Capgemini, LTIMindtree, Kyndryl & DXC', 'Operations & CI/CD roles in ' + cfg.label + '.',
+             'https://www.linkedin.com/jobs/search/?keywords=' + roleQuery + midTier + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400', 'Search Mid-Tier →');
     }
 
     setCity('all');
