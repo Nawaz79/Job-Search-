@@ -27,10 +27,10 @@
   <p class="sub">Focused on Systems Integration, Build & Release, Cloud Ops, and IT Services roles with standard tool-based interviews.</p>
 
   <div class="tabs">
-    <button class="tab active" onclick="setCity('all', this)">All 3 Cities</button>
-    <button class="tab" onclick="setCity('Chennai', this)">Chennai</button>
-    <button class="tab" onclick="setCity('Bengaluru', this)">Bengaluru</button>
-    <button class="tab" onclick="setCity('Hyderabad', this)">Hyderabad</button>
+    <button type="button" class="tab active" onclick="setCity('all', this)">All 3 Cities</button>
+    <button type="button" class="tab" onclick="setCity('Chennai', this)">Chennai</button>
+    <button type="button" class="tab" onclick="setCity('Bengaluru', this)">Bengaluru</button>
+    <button type="button" class="tab" onclick="setCity('Hyderabad', this)">Hyderabad</button>
   </div>
 
   <h2>1. Lighter-Interview Role Feeds (Last 24 Hours / Fresh)</h2>
@@ -48,36 +48,100 @@
         label: "Chennai, Bengaluru & Hyderabad",
         linkedinLoc: "India",
         linkedinExtra: encodeURIComponent(' AND ("Chennai" OR "Bengaluru" OR "Bangalore" OR "Hyderabad")'),
-        naukriUrl: "https://www.naukri.com/devops-jobs-in-chennai-bengaluru-hyderabad?experience=3&sort=date",
+        naukriUrl: "[https://www.naukri.com/devops-jobs-in-chennai-bengaluru-hyderabad?experience=3&sort=date](https://www.naukri.com/devops-jobs-in-chennai-bengaluru-hyderabad?experience=3&sort=date)",
         indeedLoc: "India"
       },
       Chennai: {
         label: "Chennai",
         linkedinLoc: "Chennai%2C%20Tamil%20Nadu%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "https://www.naukri.com/devops-jobs-in-chennai?experience=3&sort=date",
+        naukriUrl: "[https://www.naukri.com/devops-jobs-in-chennai?experience=3&sort=date](https://www.naukri.com/devops-jobs-in-chennai?experience=3&sort=date)",
         indeedLoc: "Chennai%2C+Tamil+Nadu"
       },
       Bengaluru: {
         label: "Bengaluru",
         linkedinLoc: "Bengaluru%2C%20Karnataka%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "https://www.naukri.com/devops-jobs-in-bengaluru?experience=3&sort=date",
+        naukriUrl: "[https://www.naukri.com/devops-jobs-in-bengaluru?experience=3&sort=date](https://www.naukri.com/devops-jobs-in-bengaluru?experience=3&sort=date)",
         indeedLoc: "Bengaluru%2C+Karnataka"
       },
       Hyderabad: {
         label: "Hyderabad",
         linkedinLoc: "Hyderabad%2C%20Telangana%2C%20India",
         linkedinExtra: "",
-        naukriUrl: "https://www.naukri.com/devops-jobs-in-hyderabad-secunderabad?experience=3&sort=date",
+        naukriUrl: "[https://www.naukri.com/devops-jobs-in-hyderabad-secunderabad?experience=3&sort=date](https://www.naukri.com/devops-jobs-in-hyderabad-secunderabad?experience=3&sort=date)",
         indeedLoc: "Hyderabad%2C+Telangana"
       }
     };
 
-    function setCity(cityKey, btnEl) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      const cfg = cityConfigs[cityKey];
+    function createCard(badge, title, desc, url, btnText) {
+      return '<div class="card">' +
+        '<div><span class="badge">' + badge + '</span>' +
+        '<h3>' + title + '</h3>' +
+        '<p>' + desc + '</p></div>' +
+        '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + url + '">' + btnText + '</a>' +
+        '</div>';
+    }
 
-      const tier1Filter = encodeURIComponent(' AND ("TCS" OR "Cognizant" OR "Infosys" OR "Wipro" OR "Accenture")');
-      const midTierFilter = encodeURIComponent(' AND ("UST" OR "Capgemini" OR "LTIMindtree"
+    function setCity(cityKey, btnEl) {
+      var tabs = document.querySelectorAll('.tab');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+      }
+      if (btnEl) btnEl.classList.add('active');
+
+      var cfg = cityConfigs[cityKey];
+      var tier1 = encodeURIComponent(' AND ("TCS" OR "Cognizant" OR "Infosys" OR "Wipro" OR "Accenture")');
+      var midTier = encodeURIComponent(' AND ("UST" OR "Capgemini" OR "LTIMindtree" OR "Kyndryl" OR "DXC" OR "Mphasis" OR "Hexaware")');
+
+      document.getElementById('boards-grid').innerHTML =
+        createCard(
+          'LinkedIn • Past 24 Hours',
+          'DevOps / Build & Release / Cloud Ops',
+          'Excludes Architect/Lead roles; filtered to ' + cfg.label + ' in the last 24 hours.',
+          '[https://www.linkedin.com/jobs/search/?keywords=](https://www.linkedin.com/jobs/search/?keywords=)' + roleQuery + cfg.linkedinExtra + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400&f_E=3%2C4&sortBy=DD',
+          'Open Live Feed →'
+        ) +
+        createCard(
+          'Naukri • 3 Yrs Exp',
+          'DevOps & Release Roles (' + cfg.label + ')',
+          'Locked to 3 years experience and sorted by newest date posted.',
+          cfg.naukriUrl,
+          'Open Live Feed →'
+        ) +
+        createCard(
+          'Indeed • Sorted by Date',
+          'DevOps Support / Environment Mgmt',
+          'Operational & deployment-focused listings in ' + cfg.label + '.',
+          '[https://in.indeed.com/jobs?q=](https://in.indeed.com/jobs?q=)' + indeedQuery + '&l=' + cfg.indeedLoc + '&sort=date',
+          'Open Live Feed →'
+        );
+
+      document.getElementById('companies-grid').innerHTML =
+        createCard(
+          'NTT DATA • Direct Portal',
+          'Systems Integration & DevOps',
+          'Direct search on NTT DATA Global Careers for Specialist & DevOps openings.',
+          '[https://careers.services.global.ntt/global/en/search-results?keywords=DevOps](https://careers.services.global.ntt/global/en/search-results?keywords=DevOps)',
+          'Search NTT DATA →'
+        ) +
+        createCard(
+          'Tier-1 IT Services',
+          'TCS, Cognizant, Infosys, Wipro & Accenture',
+          'Client-delivery DevOps & Release openings in ' + cfg.label + ' (typically 1–2 tool-based rounds).',
+          '[https://www.linkedin.com/jobs/search/?keywords=](https://www.linkedin.com/jobs/search/?keywords=)' + roleQuery + tier1 + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400&sortBy=DD',
+          'Search Tier-1 Firms →'
+        ) +
+        createCard(
+          'Mid-Tier & Managed Services',
+          'UST, Capgemini, LTIMindtree, Kyndryl & DXC',
+          'Operations, migration, and CI/CD support roles in ' + cfg.label + ' with practical interviews.',
+          '[https://www.linkedin.com/jobs/search/?keywords=](https://www.linkedin.com/jobs/search/?keywords=)' + roleQuery + midTier + '&location=' + cfg.linkedinLoc + '&f_TPR=r86400&sortBy=DD',
+          'Search Mid-Tier Firms →'
+        );
+    }
+
+    setCity('all');
+  </script>
+</body>
+</html>
